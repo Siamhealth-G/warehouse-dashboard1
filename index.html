@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Siam Health Group — Warehouse System</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* ══════════════════════════════════════════════
+   DESIGN SYSTEM
+══════════════════════════════════════════════ */
+:root {
+  --p50:#f0fdf4; --p100:#dcfce7; --p200:#bbf7d0;
+  --p400:#4ade80; --p500:#22c55e; --p600:#16a34a;
+  --p700:#15803d; --p800:#166534; --p900:#14532d;
+  --s50:#f8fafc;  --s100:#f1f5f9; --s200:#e2e8f0;
+  --s300:#cbd5e1; --s400:#94a3b8; --s500:#64748b;
+  --s600:#475569; --s700:#334155; --s800:#1e293b; --s900:#0f172a;
+  --a500:#f59e0b; --a600:#d97706; --a100:#fef3c7;
+  --r500:#ef4444; --r600:#dc2626; --r100:#fee2e2;
+  --b500:#3b82f6; --b600:#2563eb; --b100:#dbeafe;
+  --white:#ffffff;
+  --shadow-xs:0 1px 2px rgba(0,0,0,.05);
+  --shadow-sm:0 1px 3px rgba(0,0,0,.1),0 1px 2px rgba(0,0,0,.06);
+  --shadow-md:0 4px 6px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.06);
+  --shadow-lg:0 10px 15px rgba(0,0,0,.1),0 4px 6px rgba(0,0,0,.05);
+  --shadow-xl:0 20px 25px rgba(0,0,0,.1),0 10px 10px rgba(0,0,0,.04);
+  --r:8px; --r-lg:12px; --r-xl:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--s100);color:var(--s800);font-family:'Inter','Sarabun',sans-serif;font-size:14px;line-height:1.6;min-height:100vh}
+
+/* ── Shell ── */
+.shell{display:flex;min-height:100vh}
+
+/* ══ SIDEBAR ══ */
+.sidebar{
+  width:240px;flex-shrink:0;
+  background:var(--s900);
+  display:flex;flex-direction:column;
+  position:fixed;top:0;left:0;height:100vh;
+  z-index:200;overflow:hidden;
+}
+.sb-brand{
+  padding:20px 16px 18px;
+  border-bottom:1px solid rgba(255,255,255,.07);
+  display:flex;align-items:center;gap:12px;
+}
+.sb-brand-icon{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,var(--p600),var(--p400));
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+  box-shadow:0 0 0 1px rgba(255,255,255,.15);
+}
+.sb-brand-text h2{font-size:13px;font-weight:700;color:#fff;letter-spacing:-.2px}
+.sb-brand-text p {font-size:10px;color:rgba(255,255,255,.4);margin-top:1px}
+
+.sb-nav{flex:1;padding:10px 8px;overflow-y:auto}
+.sb-section{
+  font-size:10px;font-weight:700;color:rgba(255,255,255,.3);
+  text-transform:uppercase;letter-spacing:1.2px;
+  padding:14px 10px 6px;
+}
+.sb-item{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 12px;border-radius:var(--r);cursor:pointer;
+  color:rgba(255,255,255,.6);font-size:13px;font-weight:500;
+  margin-bottom:1px;transition:background .15s,color .15s;
+  border:none;background:transparent;width:100%;text-align:left;
+  font-family:inherit;
+}
+.sb-item .ico{font-size:16px;width:20px;text-align:center;flex-shrink:0}
+.sb-item:hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.9)}
+.sb-item.on{background:rgba(34,197,94,.12);color:#4ade80;font-weight:600}
+.sb-item.on .ico{filter:drop-shadow(0 0 6px rgba(74,222,128,.5))}
+
+.sb-foot{
+  padding:12px 8px;
+  border-top:1px solid rgba(255,255,255,.07);
+}
+.user-row{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 12px;border-radius:var(--r);
+  background:rgba(255,255,255,.05);margin-bottom:6px;
+}
+.user-av{
+  width:30px;height:30px;border-radius:50%;
+  background:linear-gradient(135deg,var(--p600),var(--p400));
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:800;color:#fff;flex-shrink:0;
+}
+.user-nm{font-size:12px;font-weight:600;color:#fff}
+.user-rl{font-size:10px;color:rgba(255,255,255,.4)}
+.logout-btn{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  width:100%;padding:7px;border:none;border-radius:var(--r);
+  background:rgba(255,255,255,.05);color:rgba(255,255,255,.5);
+  font-size:12px;font-family:inherit;cursor:pointer;
+  transition:background .15s,color .15s;
+}
+.logout-btn:hover{background:rgba(239,68,68,.2);color:#fca5a5}
+
+/* ══ MAIN ══ */
+.main{margin-left:240px;display:flex;flex-direction:column;min-height:100vh;flex:1}
+
+/* ── Topbar ── */
+.topbar{
+  background:var(--white);border-bottom:1px solid var(--s200);
+  padding:0 24px;height:58px;
+  display:flex;align-items:center;justify-content:space-between;
+  box-shadow:var(--shadow-xs);position:sticky;top:0;z-index:100;
+}
+.topbar-left{display:flex;align-items:center;gap:14px}
+.topbar-title{font-size:15px;font-weight:700;color:var(--s800)}
+.topbar-pill{
+  font-size:11px;padding:3px 10px;border-radius:20px;
+  background:var(--p50);color:var(--p700);font-weight:600;
+  border:1px solid var(--p200);
+}
+.topbar-date{font-size:12px;color:var(--s400);font-weight:500}
+
+/* ── Content ── */
+.content{padding:24px;flex:1;max-width:1300px}
+
+/* ── Pages ── */
+.page{display:none}.page.on{display:block}
+
+/* ── Page Header ── */
+.ph{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;gap:16px}
+.ph-text h2{font-size:20px;font-weight:800;color:var(--s800);letter-spacing:-.3px}
+.ph-text p{font-size:13px;color:var(--s400);margin-top:3px}
+.ph-actions{display:flex;gap:8px;align-items:center;flex-shrink:0}
+
+/* ── KPI Grid ── */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:24px}
+.kpi{
+  background:var(--white);border:1px solid var(--s200);
+  border-radius:var(--r-lg);padding:18px 16px;
+  box-shadow:var(--shadow-sm);transition:box-shadow .2s,transform .15s;
+  position:relative;overflow:hidden;
+}
+.kpi:hover{box-shadow:var(--shadow-md);transform:translateY(-1px)}
+.kpi-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.kpi-icon{
+  width:34px;height:34px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;font-size:16px;
+}
+.kpi-icon.g{background:var(--p50);border:1px solid var(--p100)}
+.kpi-icon.a{background:var(--a100);border:1px solid #fed7aa}
+.kpi-icon.r{background:var(--r100);border:1px solid #fecaca}
+.kpi-icon.b{background:var(--b100);border:1px solid #bfdbfe}
+.kpi-label{font-size:11px;color:var(--s400);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.kpi-val{font-size:22px;font-weight:800;color:var(--s800);letter-spacing:-.5px;line-height:1.2}
+.kpi-val.g{color:var(--p700)}.kpi-val.a{color:var(--a600)}.kpi-val.r{color:var(--r600)}.kpi-val.b{color:var(--b600)}
+.kpi-sub{font-size:11px;color:var(--s400);margin-top:4px}
+
+/* ── Cards ── */
+.card{background:var(--white);border:1px solid var(--s200);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-sm);margin-bottom:20px}
+.card-hdr{padding:14px 20px;border-bottom:1px solid var(--s100);background:var(--s50);display:flex;align-items:center;justify-content:space-between}
+.card-hdr-left{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;color:var(--s700)}
+.card-hdr-right{display:flex;gap:8px}
+
+/* ── Tables ── */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+thead th{background:var(--s50);color:var(--s500);font-size:11px;text-transform:uppercase;letter-spacing:.5px;padding:10px 16px;text-align:left;font-weight:700;border-bottom:1px solid var(--s200);white-space:nowrap}
+tbody td{padding:11px 16px;border-bottom:1px solid var(--s100);font-size:13px;vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#fafffe}
+.cat-row td{background:var(--p50)!important;color:var(--p800);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:7px 16px}
+.cat-row:hover td{background:var(--p50)!important}
+.hl-row td{background:#f0fdf4!important}
+.hl-row td:first-child{border-left:3px solid var(--p600);padding-left:13px}
+.hl-row:hover td{background:#dcfce7!important}
+.total-row td{font-weight:700;border-top:2px solid var(--s200);background:var(--s50)!important}
+.grand-row td{font-size:15px;font-weight:800;color:var(--p700);background:var(--p50)!important}
+
+/* ── Colour helpers ── */
+.cg{color:var(--p700);font-weight:600}.ca{color:var(--a600);font-weight:600}.cr{color:var(--r600);font-weight:600}.cb{color:var(--b600);font-weight:600}.cm{color:var(--s400)}
+
+/* ── Badges ── */
+.badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap}
+.bg{background:var(--p50);color:var(--p700);border:1px solid var(--p200)}
+.ba{background:var(--a100);color:var(--a600);border:1px solid #fed7aa}
+.br{background:var(--r100);color:var(--r600);border:1px solid #fecaca}
+.bb{background:var(--b100);color:var(--b600);border:1px solid #bfdbfe}
+.bgr{background:var(--s100);color:var(--s500);border:1px solid var(--s200)}
+
+/* ── Control Panel ── */
+.ctrl-panel{background:var(--white);border:1px solid var(--s200);border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow-sm);margin-bottom:24px}
+.ctrl-hdr{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--s600);margin-bottom:16px}
+.ctrl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.ctrl-item label{display:block;font-size:11px;font-weight:700;color:var(--s500);text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px}
+.ctrl-item input[type=range]{width:100%;accent-color:var(--p600);cursor:pointer}
+.ctrl-val{font-size:13px;font-weight:700;color:var(--p700);margin-top:6px}
+
+/* ── Inputs ── */
+.inp{
+  width:100%;padding:9px 12px;
+  border:1.5px solid var(--s200);border-radius:var(--r);
+  font-size:13px;font-family:inherit;color:var(--s800);
+  background:var(--s50);transition:border-color .18s,box-shadow .18s;
+  appearance:none;
+}
+select.inp{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2394a3b8' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center;
+  padding-right:30px;
+}
+.inp:focus{outline:none;border-color:var(--p600);background:var(--white);box-shadow:0 0 0 3px rgba(34,197,94,.12)}
+.inp-num{width:80px;padding:7px 10px;text-align:right;font-weight:600}
+
+/* ── Buttons ── */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border:none;border-radius:var(--r);font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--p600);color:#fff;box-shadow:0 1px 3px rgba(22,163,74,.3)}
+.btn-primary:hover{background:var(--p700)}
+.btn-ghost{background:transparent;color:var(--s600);border:1.5px solid var(--s200)}
+.btn-ghost:hover{background:var(--s50);border-color:var(--s300)}
+.btn-danger{background:var(--r100);color:var(--r600);border:1px solid #fecaca}
+.btn-danger:hover{background:#fee2e2}
+.btn-sm{padding:5px 12px;font-size:12px}
+.btn-xs{padding:3px 9px;font-size:11px}
+
+/* ── Sensitivity ── */
+.sens td,.sens th{text-align:center;padding:8px 10px;font-size:12px}
+.sn{background:#fee2e2;color:#991b1b;font-weight:700}
+.sl{background:var(--a100);color:#92400e}
+.sm{background:var(--p100);color:var(--p800)}
+.sh{background:var(--p200);color:var(--p900);font-weight:700}
+
+/* ── Admin Edit Cells ── */
+.editable-cell{
+  display:flex;align-items:center;gap:6px;
+}
+.edit-inp{
+  width:90px;padding:4px 8px;border:1.5px solid var(--s200);
+  border-radius:6px;font-size:13px;font-weight:700;
+  font-family:inherit;color:var(--s800);background:var(--s50);
+  text-align:right;transition:border-color .18s;
+}
+.edit-inp:focus{outline:none;border-color:var(--p600);background:#fff;box-shadow:0 0 0 3px rgba(34,197,94,.1)}
+.edit-inp.wide{width:120px}
+.save-pill{
+  font-size:10px;font-weight:700;padding:2px 8px;
+  border-radius:20px;background:var(--p50);color:var(--p700);
+  border:1px solid var(--p200);cursor:pointer;white-space:nowrap;
+  transition:background .15s;
+}
+.save-pill:hover{background:var(--p100)}
+.unsaved-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--a500);flex-shrink:0;display:none;
+}
+
+/* ── Invoice ── */
+.invoice-box{background:var(--white);border:1px solid var(--s200);border-radius:var(--r-xl);padding:28px;max-width:780px;box-shadow:var(--shadow-md)}
+.inv-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}
+.inv-brand{display:flex;align-items:center;gap:14px}
+.inv-logo{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--p700),var(--p500));display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;box-shadow:0 2px 8px rgba(22,163,74,.25)}
+.inv-co{font-size:16px;font-weight:800;color:var(--s800);letter-spacing:-.3px}
+.inv-co-sub{font-size:11px;color:var(--s400);margin-top:2px}
+.inv-co-tag{font-size:11px;color:var(--p700);font-weight:700;margin-top:4px}
+.inv-ref-no{font-size:16px;font-weight:800;color:var(--p700)}
+.inv-ref-sub{font-size:11px;color:var(--s400);margin-top:3px}
+.inv-sep{border:none;border-top:1px solid var(--s100);margin:18px 0}
+.inv-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px}
+.inv-field label{display:block;font-size:10px;font-weight:700;color:var(--s500);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.qty-in{width:72px;padding:5px 8px;background:var(--p50);border:1.5px solid var(--p200);border-radius:6px;color:var(--p700);font-size:13px;font-weight:700;text-align:center;font-family:inherit}
+.qty-in:focus{outline:none;border-color:var(--p600)}
+.print-btn{margin-top:20px;padding:11px 28px;background:var(--p600);border:none;border-radius:var(--r);color:#fff;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 2px 8px rgba(22,163,74,.25);transition:background .18s}
+.print-btn:hover{background:var(--p700)}
+
+/* ── Modal ── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px)}
+.overlay.on{display:flex}
+.modal{background:var(--white);border-radius:var(--r-xl);padding:28px;width:100%;max-width:460px;box-shadow:var(--shadow-xl);animation:fadeUp .2s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.modal-title{font-size:17px;font-weight:800;color:var(--s800);margin-bottom:4px;letter-spacing:-.3px}
+.modal-sub{font-size:13px;color:var(--s400);margin-bottom:22px}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:22px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.form-row.one{grid-template-columns:1fr}
+.f-label{display:block;font-size:11px;font-weight:700;color:var(--s500);text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px}
+
+/* ── Toast ── */
+.toast{position:fixed;bottom:24px;right:24px;z-index:9999;border-radius:var(--r-lg);padding:12px 18px;font-size:13px;font-weight:600;box-shadow:var(--shadow-lg);display:none;align-items:center;gap:10px;animation:slideIn .2s ease;min-width:200px}
+.toast.on{display:flex}
+@keyframes slideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.toast.ok{background:var(--p700);color:#fff}
+.toast.err{background:var(--r600);color:#fff}
+.toast.info{background:var(--s800);color:#fff}
+
+/* ── User chips ── */
+.role-chip{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.rc-admin{background:var(--p50);color:var(--p700);border:1px solid var(--p200)}
+.rc-user{background:var(--b100);color:var(--b600);border:1px solid #bfdbfe}
+
+/* ── Section header ── */
+.sh-line{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;color:var(--s500);text-transform:uppercase;letter-spacing:.6px;margin-bottom:12px}
+.sh-line::after{content:'';flex:1;height:1px;background:var(--s100)}
+
+/* ══ PRINT ══ */
+@media print{
+  @page{size:A4 portrait;margin:14mm 14mm 14mm 14mm}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  body{background:#fff!important;font-size:12px!important}
+  .sidebar,.topbar,.content>.page:not(#page-invoice),.ctrl-panel,.print-btn,.overlay,.toast,
+  .ph{display:none!important}
+  .main{margin-left:0!important}
+  #page-invoice{display:block!important;padding:0!important}
+  .invoice-box{box-shadow:none!important;border:none!important;padding:0!important;max-width:100%!important;border-radius:0!important}
+  table{font-size:11px!important}
+  thead th,tbody td,tfoot td{padding:6px 10px!important}
+  .inv-sep{margin:10px 0!important}
+  .inv-fields{margin-bottom:12px!important}
+  .inv-field input,.inv-field select{background:transparent!important;border:none!important;padding:2px 0!important;font-size:12px!important}
+  .qty-in{background:transparent!important;border:none!important;padding:2px 0!important}
+  .print-sign{display:flex!important}
+}
+
+/* ── Responsive ── */
+@media(max-width:768px){
+  .sidebar{transform:translateX(-240px)}
+  .sidebar.mb-open{transform:translateX(0)}
+  .main{margin-left:0}
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .form-row{grid-template-columns:1fr}
+  .inv-fields{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- Auth guard -->
+<script>
+(function(){
+  const sess = sessionStorage.getItem('shg_session');
+  if(!sess){window.location.href='login.html';return}
+  window._sess = JSON.parse(sess);
+  document.addEventListener('DOMContentLoaded',function(){
+    document.getElementById('u-av').textContent  = _sess.username.charAt(0).toUpperCase();
+    document.getElementById('u-nm').textContent  = _sess.username;
+    document.getElementById('u-rl').textContent  = _sess.role==='admin'?'ผู้ดูแลระบบ':'ผู้ใช้งาน';
+    if(_sess.role!=='admin') document.querySelectorAll('.admin-only').forEach(e=>e.style.display='none');
+  });
+})();
+</script>
+
+<div class="shell">
+
+<!-- ══ SIDEBAR ══ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-brand">
+    <div class="sb-brand-icon">🏭</div>
+    <div class="sb-brand-text">
+      <h2>Siam Health Group</h2>
+      <p>Taling Chan Warehouse</p>
+    </div>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-section">หน้าหลัก</div>
+    <button class="sb-item on" onclick="gp('dashboard',this)"><span class="ico">📊</span>Dashboard</button>
+    <div class="sb-section">การเงิน</div>
+    <button class="sb-item" onclick="gp('cost',this)"><span class="ico">💰</span>Cost Model</button>
+    <button class="sb-item" onclick="gp('scenario',this)"><span class="ico">📈</span>Scenario P&amp;L</button>
+    <div class="sb-section">เอกสาร</div>
+    <button class="sb-item" onclick="gp('ratecards',this)"><span class="ico">📋</span>Rate Card</button>
+    <button class="sb-item" onclick="gp('invoice',this)"><span class="ico">🧾</span>Invoice</button>
+    <div class="sb-section admin-only">ระบบ</div>
+    <button class="sb-item admin-only" onclick="gp('users',this)"><span class="ico">👥</span>จัดการผู้ใช้</button>
+  </nav>
+  <div class="sb-foot">
+    <div class="user-row">
+      <div class="user-av" id="u-av">A</div>
+      <div>
+        <div class="user-nm" id="u-nm">Admin</div>
+        <div class="user-rl" id="u-rl">ผู้ดูแลระบบ</div>
+      </div>
+    </div>
+    <button class="logout-btn" onclick="doLogout()">🚪 ออกจากระบบ</button>
+  </div>
+</aside>
+
+<!-- ══ MAIN ══ -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <span class="topbar-title" id="page-title">📊 Dashboard</span>
+      <span class="topbar-pill">โซนทดลอง 55 พาเลท</span>
+    </div>
+    <span class="topbar-date" id="topbar-date"></span>
+  </div>
+
+  <div class="content">
+
+  <!-- ════ DASHBOARD ════ -->
+  <div class="page on" id="page-dashboard">
+    <div class="ph">
+      <div class="ph-text">
+        <h2>Financial Overview</h2>
+        <p>จำลองสถานการณ์แบบ Real-time — ปรับค่าได้ทุกพารามิเตอร์</p>
+      </div>
+    </div>
+
+    <div class="ctrl-panel">
+      <div class="ctrl-hdr">⚙️ แผงควบคุมการจำลองสถานการณ์</div>
+      <div class="ctrl-grid">
+        <div class="ctrl-item">
+          <label>Occupancy Rate</label>
+          <input type="range" id="occ" min="0" max="100" value="80" step="1" oninput="upd()"/>
+          <div class="ctrl-val" id="occ-d">80% = 44.0 พาเลท</div>
+        </div>
+        <div class="ctrl-item">
+          <label>ราคาฝากเก็บ (฿/พาเลท/เดือน)</label>
+          <input type="number" class="inp" id="price" value="700" min="1" step="50" oninput="upd()" placeholder="กรอกราคา"/>
+          <div class="ctrl-val" id="price-d" style="color:var(--s400);font-weight:500;font-size:12px">พิมพ์ราคาที่ต้องการ</div>
+        </div>
+        <div class="ctrl-item">
+          <label>สัดส่วนลูกค้าต่างประเทศ</label>
+          <input type="range" id="intl" min="0" max="100" value="50" step="5" oninput="upd()"/>
+          <div class="ctrl-val" id="intl-d">50%</div>
+        </div>
+        <div class="ctrl-item">
+          <label>รวม Handling (1 รอบ/เดือน)</label>
+          <select class="inp" id="handling" onchange="upd()">
+            <option value="1">Yes — รวมค่า Handling</option>
+            <option value="0">No — ไม่รวม</option>
+          </select>
+        </div>
+        <div class="ctrl-item">
+          <label>รวม Export VAS (ลูกค้า ตปท.)</label>
+          <select class="inp" id="vas" onchange="upd()">
+            <option value="1">Yes — รวม Export VAS</option>
+            <option value="0">No — ไม่รวม</option>
+          </select>
+        </div>
+        <div class="ctrl-item">
+          <label>โครงสร้างต้นทุน</label>
+          <select class="inp" id="fullcost" onchange="upd()">
+            <option value="1">Full Cost (ดึงจาก Cost Model)</option>
+            <option value="0">Incremental (ดึงจาก Cost Model)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-top"><div class="kpi-icon g">💹</div></div>
+        <div class="kpi-label">รายได้รวม/เดือน</div>
+        <div class="kpi-val g" id="k-rev">฿43,780</div>
+        <div class="kpi-sub">Monthly Revenue</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-top"><div class="kpi-icon a">💸</div></div>
+        <div class="kpi-label">ต้นทุนรวม/เดือน</div>
+        <div class="kpi-val a" id="k-cost">฿32,140</div>
+        <div class="kpi-sub">Total Cost</div>
+      </div>
+      <div class="kpi" id="kpi-p">
+        <div class="kpi-top"><div class="kpi-icon g" id="kpi-p-ico">📈</div></div>
+        <div class="kpi-label">กำไรสุทธิ/เดือน</div>
+        <div class="kpi-val g" id="k-profit">฿11,640</div>
+        <div class="kpi-sub">Net Profit</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-top"><div class="kpi-icon g" id="kpi-m-ico">📉</div></div>
+        <div class="kpi-label">Net Margin</div>
+        <div class="kpi-val g" id="k-margin">26.6%</div>
+        <div class="kpi-sub">อัตรากำไรสุทธิ</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-top"><div class="kpi-icon a">⚖️</div></div>
+        <div class="kpi-label">จุดคุ้มทุน</div>
+        <div class="kpi-val a" id="k-be">30 พาเลท</div>
+        <div class="kpi-sub">Break-Even Point</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-top"><div class="kpi-icon b">📦</div></div>
+        <div class="kpi-label">พาเลทที่ใช้งาน</div>
+        <div class="kpi-val b" id="k-pal">44.0 พาเลท</div>
+        <div class="kpi-sub">Active Pallets</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr">
+        <div class="card-hdr-left">📊 เปรียบเทียบ 5 กรณีธุรกิจ — Occupancy 80% (44 พาเลท)</div>
+      </div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>#</th><th>กรณีธุรกิจ</th><th>รายได้/เดือน</th><th>ต้นทุน/เดือน</th><th>กำไรสุทธิ</th><th>Net Margin</th><th>จุดคุ้มทุน</th></tr></thead>
+        <tbody id="case-tbody"></tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <!-- ════ COST MODEL ════ -->
+  <div class="page" id="page-cost">
+    <div class="ph">
+      <div class="ph-text"><h2>Cost Model</h2><p>โครงสร้างต้นทุนและสมมติฐานหลัก — Admin สามารถแก้ไขได้</p></div>
+      <div class="ph-actions admin-only">
+        <button class="btn btn-primary" onclick="saveCostModel()">💾 บันทึกทั้งหมด</button>
+        <button class="btn btn-ghost" onclick="resetCostModel()">↩️ รีเซ็ต</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr"><div class="card-hdr-left">🏗️ ข้อมูลพื้นที่และสมมติฐาน</div></div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>รายการ</th><th>ค่า</th><th>หน่วย</th><th>หมายเหตุ</th></tr></thead>
+        <tbody id="assump-tbody"></tbody>
+      </table></div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr"><div class="card-hdr-left">💸 ต้นทุนคงที่รายเดือน</div></div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>รายการต้นทุน</th><th>Full Cost (฿)</th><th>Incremental (฿)</th><th>สัดส่วน</th><th>หมายเหตุ</th></tr></thead>
+        <tbody id="fixed-tbody"></tbody>
+        <tfoot id="fixed-tfoot"></tfoot>
+      </table></div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr"><div class="card-hdr-left">📐 จุดคุ้มทุน (อ้างอิงจากตัวเลขข้างต้น)</div></div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>ตัวชี้วัด</th><th>ผลลัพธ์</th><th>หน่วย</th><th>เงื่อนไข</th></tr></thead>
+        <tbody id="be-tbody"></tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <!-- ════ SCENARIO ════ -->
+  <div class="page" id="page-scenario">
+    <div class="ph"><div class="ph-text"><h2>Scenario P&L</h2><p>จำลองงบกำไรขาดทุนและวิเคราะห์ความอ่อนไหว</p></div></div>
+    <div class="card">
+      <div class="card-hdr"><div class="card-hdr-left">📈 งบ P&L ตามอัตราการใช้งาน (ราคาจาก Dashboard | ผสม 50/50 | Full Cost)</div></div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Occupancy</th><th>พาเลท</th><th>รายได้ฝากเก็บ</th><th>Handling</th><th>Export VAS</th><th>รายได้รวม</th><th>ต้นทุนรวม</th><th>กำไรสุทธิ</th><th>Net Margin</th></tr></thead>
+        <tbody id="pl-tbody"></tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="card-hdr"><div class="card-hdr-left">🔥 Sensitivity Analysis — กำไรสุทธิ/เดือน (฿)</div></div>
+      <div class="tbl-wrap"><table class="sens">
+        <thead><tr><th>Occ \ ตปท.%</th><th>0%</th><th>20%</th><th>40%</th><th>50%</th><th>60%</th><th>80%</th><th>100%</th></tr></thead>
+        <tbody id="sens-tbody"></tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <!-- ════ RATE CARD ════ -->
+  <div class="page" id="page-ratecards">
+    <div class="ph">
+      <div class="ph-text"><h2>Rate Card</h2><p>ตารางอัตราค่าบริการ — Admin สามารถแก้ไขราคาได้</p></div>
+      <div class="ph-actions admin-only">
+        <button class="btn btn-primary" onclick="saveRates()">💾 บันทึกอัตราราคา</button>
+        <button class="btn btn-ghost" onclick="resetRates()">↩️ รีเซ็ต</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hdr"><div class="card-hdr-left">📋 SIAM HEALTH GROUP (ตลิ่งชัน) — ไม่รวม VAT 7%</div></div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>รหัส</th><th>รายการบริการ</th><th>หน่วย</th><th>ราคา THB</th><th>ราคา USD</th><th>ต้นทุน (฿)</th><th>GM%</th><th>เงื่อนไข</th></tr></thead>
+        <tbody id="rate-tbody"></tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="card-hdr"><div class="card-hdr-left">📜 เงื่อนไขมาตรฐาน</div></div>
+      <div class="tbl-wrap"><table><tbody>
+        <tr><td style="width:28px;font-weight:700;color:var(--p700);padding:12px 16px">1.</td><td style="padding:12px 16px">มาตรฐานพาเลท ≤ 1.0×1.2 ม. สูง ≤ 1.5 ม. น้ำหนัก ≤ 1,000 กก./พาเลท</td></tr>
+        <tr><td style="font-weight:700;color:var(--p700);padding:8px 16px">2.</td><td style="padding:8px 16px">พื้นที่โดมร่มเงา Non-Air Conditioned — แนะนำพันฟิล์ม VS-01</td></tr>
+        <tr><td style="font-weight:700;color:var(--p700);padding:8px 16px">3.</td><td style="padding:8px 16px">เวลาทำการ จ.–ศ. 08:30–17:30 น. | แจ้งนัดล่วงหน้า 24 ชม. (รถหัวลาก 48 ชม.)</td></tr>
+        <tr><td style="font-weight:700;color:var(--p700);padding:8px 16px">4.</td><td style="padding:8px 16px">ในประเทศ: ตัดรอบสิ้นเดือน เครดิต 30 วัน | ต่างประเทศ: T/T USD (OUR)</td></tr>
+        <tr><td style="font-weight:700;color:var(--p700);padding:8px 16px 12px">5.</td><td style="padding:8px 16px 12px">ราคาไม่รวม VAT 7% และไม่รวมประกันภัยสินค้า</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+
+  <!-- ════ INVOICE ════ -->
+  <div class="page" id="page-invoice">
+    <div class="invoice-box" id="invoice-box">
+      <div class="inv-top">
+        <div class="inv-brand">
+          <div class="inv-logo">🏭</div>
+          <div>
+            <div class="inv-co">บริษัท สยามเฮลท์ กรุ๊ป จำกัด</div>
+            <div class="inv-co-sub">สาขาตลิ่งชัน | ถ.บรมราชชนนี เขตตลิ่งชัน กรุงเทพฯ</div>
+            <div class="inv-co-tag">WAREHOUSE STORAGE QUOTATION</div>
+          </div>
+        </div>
+        <div>
+          <div class="inv-ref-no">QT-WH-2026-0001</div>
+          <div class="inv-ref-sub">FX Rate: <span id="inv-fx">34.03</span> THB/USD</div>
+          <div class="inv-ref-sub">ยืนราคา 30 วัน</div>
+        </div>
+      </div>
+      <hr class="inv-sep"/>
+      <div class="inv-fields">
+        <div class="inv-field"><label>เรียน (ชื่อบริษัทลูกค้า)</label><input type="text" class="inp" id="inv-cust" placeholder="ระบุชื่อบริษัทลูกค้า" oninput="calcInv()"/></div>
+        <div class="inv-field"><label>รอบบิล</label><input type="text" class="inp" id="inv-period" value="พฤศจิกายน 2569" oninput="calcInv()"/></div>
+        <div class="inv-field"><label>ประเภทลูกค้า</label><select class="inp" id="inv-type" onchange="calcInv()"><option value="thb">ในประเทศ (THB)</option><option value="usd">ต่างประเทศ (USD)</option></select></div>
+        <div class="inv-field"><label>VAT</label><select class="inp" id="inv-vat" onchange="calcInv()"><option value="1">Include VAT 7%</option><option value="0">Exempt 0%</option></select></div>
+      </div>
+      <hr class="inv-sep"/>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>รหัส</th><th>รายการบริการ</th><th>หน่วย</th><th>จำนวน</th><th>ราคา/หน่วย</th><th>รวม</th></tr></thead>
+        <tbody id="inv-tbody"></tbody>
+        <tfoot>
+          <tr class="total-row"><td colspan="5">ยอดรวมก่อน VAT</td><td id="inv-sub">—</td></tr>
+          <tr><td colspan="5" class="cm">VAT 7%</td><td id="inv-vatamt" class="cm">—</td></tr>
+          <tr class="grand-row"><td colspan="5"><strong>ยอดสุทธิที่ต้องชำระ</strong></td><td><strong id="inv-grand">—</strong></td></tr>
+          <tr id="inv-thb-row" style="display:none"><td colspan="5" class="cm">เทียบเท่าเงินบาท</td><td id="inv-thb" class="cm">—</td></tr>
+        </tfoot>
+      </table></div>
+      <div class="print-sign" style="display:none;justify-content:space-between;margin-top:32px;gap:24px;">
+        <div style="text-align:center;flex:1"><div style="border-top:1px solid #999;padding-top:8px;margin-top:40px;font-size:12px;">ผู้เสนอราคา / บริษัท สยามเฮลท์ กรุ๊ป จำกัด<br/>วันที่ ……/……/………</div></div>
+        <div style="text-align:center;flex:1"><div style="border-top:1px solid #999;padding-top:8px;margin-top:40px;font-size:12px;">ผู้ตกลงใช้บริการ / ประทับตราบริษัท<br/>วันที่ ……/……/………</div></div>
+      </div>
+      <button class="print-btn" onclick="window.print()">🖨️ พิมพ์ / บันทึก PDF (A4)</button>
+    </div>
+  </div>
+
+  <!-- ════ USERS ════ -->
+  <div class="page admin-only" id="page-users">
+    <div class="ph">
+      <div class="ph-text"><h2>จัดการผู้ใช้งาน</h2><p>เพิ่ม แก้ไข หรือลบผู้ใช้ในระบบ</p></div>
+      <div class="ph-actions"><button class="btn btn-primary" onclick="openAdd()">➕ เพิ่มผู้ใช้</button></div>
+    </div>
+    <div class="card">
+      <div class="card-hdr"><div class="card-hdr-left">👥 รายชื่อผู้ใช้งานทั้งหมด</div></div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>#</th><th>ชื่อผู้ใช้</th><th>สิทธิ์</th><th>วันที่สร้าง</th><th>จัดการ</th></tr></thead>
+        <tbody id="user-tbody"></tbody>
+      </table></div>
+    </div>
+  </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+</div><!-- /shell -->
+
+<!-- ════ MODALS ════ -->
+<div class="overlay" id="m-add"><div class="modal">
+  <div class="modal-title">➕ เพิ่มผู้ใช้งานใหม่</div>
+  <div class="modal-sub">กรอกข้อมูลผู้ใช้งาน</div>
+  <div class="form-row"><div><label class="f-label">ชื่อผู้ใช้</label><input type="text" class="inp" id="new-u" placeholder="Username"/></div><div><label class="f-label">รหัสผ่าน</label><input type="password" class="inp" id="new-p" placeholder="Password"/></div></div>
+  <div class="form-row one"><div><label class="f-label">สิทธิ์</label><select class="inp" id="new-r"><option value="user">User — ดูข้อมูลและสร้าง Invoice</option><option value="admin">Admin — ควบคุมและแก้ไขทุกอย่าง</option></select></div></div>
+  <div class="modal-actions"><button class="btn btn-ghost" onclick="cm('m-add')">ยกเลิก</button><button class="btn btn-primary" onclick="saveAdd()">บันทึก</button></div>
+</div></div>
+
+<div class="overlay" id="m-edit"><div class="modal">
+  <div class="modal-title">✏️ แก้ไขผู้ใช้</div>
+  <div class="modal-sub">แก้ไขข้อมูลผู้ใช้งาน</div>
+  <input type="hidden" id="edit-i"/>
+  <div class="form-row"><div><label class="f-label">ชื่อผู้ใช้</label><input type="text" class="inp" id="edit-u"/></div><div><label class="f-label">รหัสผ่านใหม่ (เว้นว่างเพื่อคงเดิม)</label><input type="password" class="inp" id="edit-p" placeholder="ไม่เปลี่ยน"/></div></div>
+  <div class="form-row one"><div><label class="f-label">สิทธิ์</label><select class="inp" id="edit-r"><option value="user">User</option><option value="admin">Admin</option></select></div></div>
+  <div class="modal-actions"><button class="btn btn-ghost" onclick="cm('m-edit')">ยกเลิก</button><button class="btn btn-primary" onclick="saveEdit()">บันทึก</button></div>
+</div></div>
+
+<div class="overlay" id="m-del"><div class="modal">
+  <div class="modal-title">🗑️ ยืนยันการลบ</div>
+  <div class="modal-sub">ต้องการลบผู้ใช้ <strong id="del-nm"></strong> ออกจากระบบ?</div>
+  <input type="hidden" id="del-i"/>
+  <div class="modal-actions"><button class="btn btn-ghost" onclick="cm('m-del')">ยกเลิก</button><button class="btn btn-danger" onclick="confirmDel()">ลบผู้ใช้</button></div>
+</div></div>
+
+<div class="toast" id="toast">✅ บันทึกสำเร็จ</div>
+
+<!-- ════ JAVASCRIPT ════ -->
+<script>
+/* ═══════════════════════════════════════════
+   DEFAULT DATA — stored in localStorage
+═══════════════════════════════════════════ */
+const DEFAULT_ASSUMP = [
+  {label:'ความจุพาเลทสูงสุด',      val:55,   unit:'พาเลท',         note:'มาตรฐาน 1.0×1.2 ม. วางพื้น 1 ชั้น', editable:true},
+  {label:'พื้นที่หน้าตัดต่อพาเลท', val:1.2,  unit:'ตร.ม./พาเลท',  note:'พาเลทมาตรฐาน 1.0×1.2 ม.',           editable:true},
+  {label:'สัดส่วนพื้นที่จัดเก็บจริง',val:60, unit:'%',             note:'หักทางเดินรถยก 40%',                 editable:true},
+  {label:'พื้นที่คลังรวม',          val:110,  unit:'ตร.ม.',         note:'เฉลี่ย 2.0 ตร.ม./พาเลท',            editable:false},
+  {label:'ราคาเช่าโกดังปิด',        val:155,  unit:'฿/ตร.ม./เดือน',note:'ตลาดตลิ่งชัน 149–155 ฿/ตร.ม.',     editable:true},
+  {label:'อัตราค่าเสียโอกาสโดม',   val:110,  unit:'฿/ตร.ม./เดือน',note:'~71% ของโกดังปิด (ไม่ติดแอร์)',     editable:true},
+  {label:'อัตราแลกเปลี่ยน (FX)',   val:34.03,unit:'฿/USD',         note:'ณ 26 พ.ย. 2569 — ปรับได้',         editable:true},
+  {label:'VAT Rate',                val:7,    unit:'%',             note:'สำหรับใบแจ้งหนี้',                   editable:true},
+];
+
+const DEFAULT_FIXED = [
+  {label:'ค่าเสียโอกาสพื้นที่โดม (110×110)',   full:12100, inc:0,    pct:50.4, note:'อ้างอิงตลาดตลิ่งชัน'},
+  {label:'ค่าแรง + รปภ./CCTV/ทำความสะอาด',    full:6000,  inc:6000, pct:25.0, note:'ปันส่วนพนักงานคลัง 25%'},
+  {label:'ค่าประสานงานส่งออก & แอดมิน',       full:2000,  inc:2000, pct:8.3,  note:'สต็อกรีพอร์ต EN, ประสาน Forwarder'},
+  {label:'ค่าเสื่อมรถโฟล์คลิฟท์/พาเลทสำรอง', full:2500,  inc:2500, pct:10.4, note:'ปันส่วนอุปกรณ์ขนย้าย'},
+  {label:'ค่าประกันภัยและภาษีที่ดินฯ',        full:1400,  inc:1400, pct:5.8,  note:'ปันส่วนสัดส่วนพื้นที่'},
+];
+
+const DEFAULT_RATES = [
+  {code:'ST-01',label:'ฝากเก็บรายเดือน — มาตรฐาน (Standard)',  unit:'พาเลท/เดือน',thb:700, usd:21, cost:40, cond:'5–14 พาเลท'},
+  {code:'ST-02',label:'ฝากเก็บรายเดือน — Partner (ลูกค้าเดิม)',unit:'พาเลท/เดือน',thb:650, usd:20, cost:40, cond:'≥15 พาเลท / สัญญา 6 เดือน'},
+  {code:'ST-03',label:'ฝากเก็บรายวัน / เกินโควตา',             unit:'พาเลท/วัน',  thb:30,  usd:1,  cost:1.3,cond:'ขั้นต่ำ 5 พาเลท × 7 วัน'},
+  {code:'HD-01',label:'ค่ายกสินค้าเข้าคลัง (Inbound)',         unit:'พาเลท/ครั้ง',thb:80,  usd:2.5,cost:40, cond:'จัดเรียงพร้อมรถโฟล์คลิฟท์'},
+  {code:'HD-02',label:'ค่ายกสินค้าออกคลัง (Outbound)',         unit:'พาเลท/ครั้ง',thb:80,  usd:2.5,cost:40, cond:'รวมตรวจสอบยอดและปล่อยรถ'},
+  {code:'VS-01',label:'พันฟิล์มยืดกันฝุ่น/ส่งออก',            unit:'พาเลท',       thb:120, usd:4,  cost:70, cond:'รวมฟิล์มมาตรฐานและแรงพัน'},
+  {code:'VS-02',label:'ติดฉลาก / Shipping Marks',              unit:'พาเลท',       thb:150, usd:5,  cost:75, cond:'สูงสุด 30 กล่อง/พาเลท'},
+  {code:'VS-03A',label:'โหลดตู้คอนเทนเนอร์พาเลท 20FT',        unit:'ตู้',         thb:1500,usd:45, cost:600,cond:'รถโฟล์ค + ถ่ายรูปรายงาน'},
+  {code:'VS-03B',label:'โหลดตู้คอนเทนเนอร์พาเลท 40FT/40HQ',   unit:'ตู้',         thb:2500,usd:75, cost:1000,cond:'รถโฟล์ค + ถ่ายรูปรายงาน'},
+  {code:'VS-04A',label:'โหลดตู้เรียงมือ 20FT',                 unit:'ตู้',         thb:3500,usd:105,cost:2000,cond:'แรงงานคน + ถ่ายรูปรายงาน'},
+  {code:'VS-04B',label:'โหลดตู้เรียงมือ 40FT/40HQ',            unit:'ตู้',         thb:5500,usd:165,cost:3500,cond:'แรงงานคน + ถ่ายรูปรายงาน'},
+  {code:'VS-05', label:'ค่าทำงานล่วงเวลา (OT)',                unit:'ชั่วโมง',     thb:800, usd:25, cost:400,cond:'ขั้นต่ำ 2 ชม.'},
+  {code:'VS-06', label:'จัดหาพาเลทไม้ส่งออก ISPM-15',         unit:'อัน',         thb:0,   usd:0,  cost:0,  cond:'แจ้งล่วงหน้า 3 วันทำการ'},
+];
+
+/* ═══════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════ */
+function ls(k,def){ const v=localStorage.getItem(k); return v?JSON.parse(v):JSON.parse(JSON.stringify(def)); }
+function ls_set(k,v){ localStorage.setItem(k,JSON.stringify(v)); }
+
+let ASSUMP  = ls('shg_assump', DEFAULT_ASSUMP);
+let FIXED   = ls('shg_fixed',  DEFAULT_FIXED);
+let RATES   = ls('shg_rates',  DEFAULT_RATES);
+
+function getFixed(){ return FIXED.reduce((s,r)=>({full:s.full+r.full,inc:s.inc+r.inc}),{full:0,inc:0}); }
+function getCap()  { return ASSUMP[0].val; }
+function getFX()   { return ASSUMP[6].val; }
+
+/* ═══════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════ */
+const PTITLES={dashboard:'📊 Dashboard',cost:'💰 Cost Model',scenario:'📈 Scenario P&L',ratecards:'📋 Rate Card',invoice:'🧾 Invoice',users:'👥 จัดการผู้ใช้'};
+function gp(id,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.sb-item').forEach(n=>n.classList.remove('on'));
+  document.getElementById('page-'+id).classList.add('on');
+  el.classList.add('on');
+  document.getElementById('page-title').textContent=PTITLES[id]||id;
+  if(id==='cost'){renderCost()}
+  if(id==='scenario'){renderScenario()}
+  if(id==='ratecards'){renderRates()}
+  if(id==='users'){renderUsers()}
+  if(id==='invoice'){buildInv();calcInv()}
+}
+function doLogout(){ sessionStorage.removeItem('shg_session'); window.location.href='login.html'; }
+
+/* ═══════════════════════════════════════════
+   UTILS
+═══════════════════════════════════════════ */
+(function(){
+  const d=new Date(),ms=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  document.getElementById('topbar-date').textContent=d.getDate()+' '+ms[d.getMonth()]+' '+(d.getFullYear()+543);
+})();
+function fmt(n){return Math.round(n).toLocaleString('th-TH')}
+function fmtd(n,d=2){return (+n).toLocaleString('th-TH',{minimumFractionDigits:0,maximumFractionDigits:d})}
+function pct(n){return(n*100).toFixed(1)+'%'}
+function isAdmin(){return window._sess&&window._sess.role==='admin'}
+
+function toast(msg,type='ok'){
+  const t=document.getElementById('toast');
+  t.textContent=(type==='ok'?'✅ ':type==='err'?'❌ ':'ℹ️ ')+msg;
+  t.className='toast on '+type;
+  setTimeout(()=>t.className='toast',3000);
+}
+
+/* ═══════════════════════════════════════════
+   DASHBOARD CALC
+═══════════════════════════════════════════ */
+function upd(){
+  const CAP   = getCap();
+  const occ   = +document.getElementById('occ').value/100;
+  const price = +document.getElementById('price').value||700;
+  const intl  = +document.getElementById('intl').value/100;
+  const h     = +document.getElementById('handling').value;
+  const v     = +document.getElementById('vas').value;
+  const fc    = +document.getElementById('fullcost').value;
+  const fx    = getFX();
+
+  document.getElementById('occ-d').textContent   = Math.round(occ*100)+'% = '+(CAP*occ).toFixed(1)+' พาเลท';
+  document.getElementById('intl-d').textContent   = Math.round(intl*100)+'%';
+
+  const pal   = CAP*occ;
+  const intlP = pal*intl;
+
+  // pull rates from RATES
+  const r_st  = RATES.find(r=>r.code==='ST-01');
+  const r_hd1 = RATES.find(r=>r.code==='HD-01');
+  const r_hd2 = RATES.find(r=>r.code==='HD-02');
+  const r_vs1 = RATES.find(r=>r.code==='VS-01');
+  const r_vs3a= RATES.find(r=>r.code==='VS-03A');
+  const vas_rev_per = (r_vs1?r_vs1.thb:120) + 150;  // VS-01+VS-03A/10 simplified
+  const hand_rev_per= (r_hd1?r_hd1.thb:80) + (r_hd2?r_hd2.thb:80);
+  const vas_cost_per= (r_vs1?r_vs1.cost:70) + 60;
+
+  const rev = pal*price + (h?pal*hand_rev_per:0) + (v?intlP*vas_rev_per:0);
+  const totFixed=getFixed();
+  const fixed = fc?totFixed.full:totFixed.inc;
+  const vc    = pal*(r_st?r_st.cost:40) + (h?pal*(r_hd1?r_hd1.cost:40+(r_hd2?r_hd2.cost:40)):0) + (v?intlP*vas_cost_per:0);
+  const cost  = fixed+vc;
+  const prof  = rev-cost;
+  const marg  = rev?prof/rev:0;
+  const contrib = price-(r_st?r_st.cost:40)-(h?hand_rev_per/2:0)-(v?intl*vas_cost_per:0);
+  const be    = contrib>0?Math.ceil(fixed/contrib):'—';
+
+  document.getElementById('k-rev').textContent    = '฿'+fmt(rev);
+  document.getElementById('k-cost').textContent   = '฿'+fmt(cost);
+  document.getElementById('k-profit').textContent = (prof>=0?'฿':'-฿')+fmt(Math.abs(prof));
+  document.getElementById('k-margin').textContent = pct(marg);
+  document.getElementById('k-be').textContent     = (typeof be==='number'?be:be)+' พาเลท';
+  document.getElementById('k-pal').textContent    = pal.toFixed(1)+' พาเลท';
+
+  const pv=document.getElementById('k-profit'), mv=document.getElementById('k-margin');
+  pv.className=prof<0?'kpi-val r':'kpi-val g';
+  mv.className=marg<0?'kpi-val r':marg<0.1?'kpi-val a':'kpi-val g';
+  document.getElementById('kpi-p-ico').textContent=prof<0?'📉':'📈';
+
+  // 5-case table
+  renderCases(price,fx);
+  // also refresh scenario if visible
+  if(document.getElementById('page-scenario').classList.contains('on')) renderScenario();
+}
+
+function renderCases(price,fx){
+  const CAP=getCap(), totFixed=getFixed(), fixed=totFixed.full;
+  const hd=160, vas=270, hd_c=80, vas_c=130;
+  const PAL=CAP*0.8;
+  const cases=[
+    {name:'ค่าฝากเก็บอย่างเดียว (ไม่รวม Handling/VAS)',           rev:PAL*price,          cost:fixed+PAL*40},
+    {name:'ลูกค้าในประเทศ 100% (+ Handling)',                     rev:PAL*(price+hd),     cost:fixed+PAL*(40+hd_c)},
+    {name:'ผสม 50/50 — Partner 650฿ + Handling + VAS',           rev:PAL*(650+hd)+PAL*0.5*vas, cost:fixed+PAL*(40+hd_c)+PAL*0.5*vas_c},
+    {name:'ผสม 50/50 — ราคามาตรฐาน + Handling + VAS [Base]',    rev:PAL*(price+hd)+PAL*0.5*vas,cost:fixed+PAL*(40+hd_c)+PAL*0.5*vas_c},
+    {name:'ลูกค้าต่างประเทศ 100% (+ Handling + VAS)',             rev:PAL*(price+hd+vas),  cost:fixed+PAL*(40+hd_c+vas_c)},
+  ];
+  const tb=document.getElementById('case-tbody'); tb.innerHTML='';
+  cases.forEach((c,i)=>{
+    const prof=c.rev-c.cost, marg=prof/c.rev;
+    const contrib=price-40-(i>0?hd_c:0)-(i>1?0.5*vas_c:0);
+    const be=contrib>0?Math.ceil(fixed/contrib):'—';
+    const mr=marg>0.2?'bg':marg>0.1?'ba':'br';
+    const isBase=i===3;
+    tr=document.createElement('tr');
+    if(isBase) tr.className='hl-row';
+    tr.innerHTML=`<td class="cm">${i+1}</td>
+      <td>${c.name}${isBase?'&nbsp;<span class="badge bb">Base Case</span>':''}</td>
+      <td>${fmt(c.rev)}</td><td>${fmt(c.cost)}</td>
+      <td class="${prof>=0?'cg':'cr'}">${fmt(prof)}</td>
+      <td><span class="badge ${mr}">${pct(marg)}</span></td>
+      <td>${typeof be==='number'?be:be} พาเลท</td>`;
+    tb.appendChild(tr);
+  });
+}
+
+/* ═══════════════════════════════════════════
+   COST MODEL
+═══════════════════════════════════════════ */
+function renderCost(){
+  ASSUMP=ls('shg_assump',DEFAULT_ASSUMP);
+  FIXED =ls('shg_fixed', DEFAULT_FIXED);
+  const admin=isAdmin();
+
+  // Assumptions
+  const at=document.getElementById('assump-tbody'); at.innerHTML='';
+  ASSUMP.forEach((a,i)=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${a.label}</td>
+      <td>${admin&&a.editable?`<input class="edit-inp" type="number" id="assump-${i}" value="${a.val}" step="any"/>`:
+        `<span class="${i<4?'cg':'ca'}">${fmtd(a.val)}</span>`}</td>
+      <td class="cm">${a.unit}</td>
+      <td class="cm">${a.note}</td>`;
+    at.appendChild(tr);
+  });
+
+  // Fixed costs
+  const ft=document.getElementById('fixed-tbody'); ft.innerHTML='';
+  let totalFull=0, totalInc=0;
+  FIXED.forEach((f,i)=>{
+    totalFull+=+f.full; totalInc+=+f.inc;
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${f.label}</td>
+      <td>${admin?`<input class="edit-inp" type="number" id="fc-full-${i}" value="${f.full}"/>`:fmt(f.full)}</td>
+      <td>${admin?`<input class="edit-inp" type="number" id="fc-inc-${i}" value="${f.inc}"/>`:fmt(f.inc)}</td>
+      <td class="cm">${fmtd(f.pct,1)}%</td>
+      <td class="cm">${f.note}</td>`;
+    ft.appendChild(tr);
+  });
+  const ff=document.getElementById('fixed-tfoot');
+  ff.innerHTML=`<tr class="total-row">
+    <td><strong>รวมต้นทุนคงที่/เดือน</strong></td>
+    <td class="ca"><strong id="sum-full">${fmt(totalFull)}</strong></td>
+    <td class="cg"><strong id="sum-inc">${fmt(totalInc)}</strong></td>
+    <td colspan="2"></td></tr>`;
+
+  // Break-even
+  const CAP=getCap(), fixF=getFixed().full, fixI=getFixed().inc;
+  const r700=RATES.find(r=>r.code==='ST-01');
+  const r650=RATES.find(r=>r.code==='ST-02');
+  const bt=document.getElementById('be-tbody'); bt.innerHTML='';
+  const beRows=[
+    ['ต้นทุนฝากเก็บเต็มที่ Occ 80%',    fmtd(fixF/(CAP*0.8)+40,2),  '฿/พาเลท/เดือน','Full Cost + ผันแปร 40 ฿'],
+    ['ต้นทุนเต็มที่ Occ 100%',           fmtd(fixF/CAP+40,2),        '฿/พาเลท/เดือน','กรณีเช่าเต็มความจุ'],
+    ['ต้นทุนส่วนเพิ่ม (Incremental) 80%',fmtd(fixI/(CAP*0.8)+40,2),  '฿/พาเลท/เดือน','ไม่รวมค่าเสียโอกาส'],
+    ['จุดคุ้มทุน ราคา ST-01 '+fmtd(r700?r700.thb:700,0)+'฿', Math.ceil(fixF/((r700?r700.thb:700)-40)),'พาเลท/เดือน','Full Cost'],
+    ['จุดคุ้มทุน ราคา ST-02 '+fmtd(r650?r650.thb:650,0)+'฿', Math.ceil(fixF/((r650?r650.thb:650)-40)),'พาเลท/เดือน','Full Cost'],
+    ['จุดคุ้มทุน Incremental ST-02',      Math.ceil(fixI/((r650?r650.thb:650)-40)), 'พาเลท/เดือน','Incremental Cost'],
+  ];
+  beRows.forEach(([lbl,val,unit,note])=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${lbl}</td><td class="ca">${val}</td><td class="cm">${unit}</td><td class="cm">${note}</td>`;
+    bt.appendChild(tr);
+  });
+}
+
+function saveCostModel(){
+  ASSUMP.forEach((a,i)=>{
+    const el=document.getElementById('assump-'+i);
+    if(el) a.val=+el.value;
+  });
+  FIXED.forEach((f,i)=>{
+    const ef=document.getElementById('fc-full-'+i), ei=document.getElementById('fc-inc-'+i);
+    if(ef) f.full=+ef.value;
+    if(ei) f.inc=+ei.value;
+  });
+  ls_set('shg_assump',ASSUMP); ls_set('shg_fixed',FIXED);
+  ASSUMP=ls('shg_assump',DEFAULT_ASSUMP); FIXED=ls('shg_fixed',DEFAULT_FIXED);
+  renderCost(); upd();
+  document.getElementById('inv-fx').textContent=getFX();
+  toast('บันทึก Cost Model สำเร็จ');
+}
+function resetCostModel(){
+  if(!confirm('รีเซ็ตค่า Cost Model กลับค่าเริ่มต้น?')) return;
+  localStorage.removeItem('shg_assump'); localStorage.removeItem('shg_fixed');
+  ASSUMP=ls('shg_assump',DEFAULT_ASSUMP); FIXED=ls('shg_fixed',DEFAULT_FIXED);
+  renderCost(); upd(); toast('รีเซ็ตค่า Cost Model แล้ว','info');
+}
+
+/* ═══════════════════════════════════════════
+   SCENARIO
+═══════════════════════════════════════════ */
+function renderScenario(){
+  const price  = +document.getElementById('price').value||700;
+  const CAP    = getCap();
+  const totFixed = getFixed();
+  const hd=160, vas=270, hd_c=80, vas_c=130;
+
+  const tb=document.getElementById('pl-tbody'); tb.innerHTML='';
+  [0.5,0.6,0.7,0.8,0.9,1.0].forEach(occ=>{
+    const pal=CAP*occ, intlP=pal*0.5;
+    const rev=pal*price+pal*hd+intlP*vas;
+    const cost=totFixed.full+pal*(40+hd_c)+intlP*vas_c;
+    const prof=rev-cost, marg=prof/rev;
+    const tr=document.createElement('tr');
+    if(occ===0.8) tr.className='hl-row';
+    const mr=marg>0.2?'bg':marg>0?'ba':'br';
+    tr.innerHTML=`<td>${occ===0.8?'<strong>80% ★</strong>':Math.round(occ*100)+'%'}</td>
+      <td>${pal.toFixed(1)}</td><td>${fmt(pal*price)}</td><td>${fmt(pal*hd)}</td>
+      <td>${fmt(intlP*vas)}</td><td>${fmt(rev)}</td><td>${fmt(cost)}</td>
+      <td class="${prof>=0?'cg':'cr'}">${fmt(prof)}</td>
+      <td><span class="badge ${mr}">${pct(marg)}</span></td>`;
+    tb.appendChild(tr);
+  });
+
+  // Sensitivity
+  const sb=document.getElementById('sens-tbody'); sb.innerHTML='';
+  [0.5,0.6,0.7,0.8,0.9,1.0].forEach(occ=>{
+    const tr=document.createElement('tr');
+    if(occ===0.8) tr.className='hl-row';
+    let cells=`<td>${occ===0.8?'<strong>80% ★</strong>':Math.round(occ*100)+'%'}</td>`;
+    [0,0.2,0.4,0.5,0.6,0.8,1.0].forEach(intl=>{
+      const pal=CAP*occ, ip=pal*intl;
+      const rev=pal*price+pal*hd+ip*vas;
+      const cost=totFixed.full+pal*(40+hd_c)+ip*vas_c;
+      const p=rev-cost;
+      const cls=p<0?'sn':p<5000?'sl':p<10000?'sm':'sh';
+      cells+=`<td class="${cls}">${fmt(p)}</td>`;
+    });
+    tr.innerHTML=cells; sb.appendChild(tr);
+  });
+}
+
+/* ═══════════════════════════════════════════
+   RATE CARD
+═══════════════════════════════════════════ */
+function renderRates(){
+  RATES=ls('shg_rates',DEFAULT_RATES);
+  const admin=isAdmin();
+  const tb=document.getElementById('rate-tbody'); tb.innerHTML='';
+  const cats=[
+    {label:'หมวดที่ 1 — ค่าบริการจัดเก็บสินค้า (Storage)',  codes:['ST-01','ST-02','ST-03']},
+    {label:'หมวดที่ 2 — ค่าบริการขนถ่าย (Handling)',         codes:['HD-01','HD-02']},
+    {label:'หมวดที่ 3 — บริการเสริมและเตรียมส่งออก (VAS)',   codes:['VS-01','VS-02','VS-03A','VS-03B','VS-04A','VS-04B','VS-05','VS-06']},
+  ];
+  cats.forEach(cat=>{
+    const sep=document.createElement('tr'); sep.className='cat-row';
+    sep.innerHTML=`<td colspan="8">${cat.label}</td>`; tb.appendChild(sep);
+    cat.codes.forEach(code=>{
+      const r=RATES.find(x=>x.code===code); if(!r) return;
+      const idx=RATES.indexOf(r);
+      const gm=r.thb>0?((r.thb-r.cost)/r.thb*100).toFixed(1)+'%':'—';
+      const bclass=code.startsWith('ST')?'bg':code.startsWith('HD')?'bb':'bg';
+      const tr=document.createElement('tr');
+      tr.innerHTML=`<td><span class="badge ${bclass}">${r.code}</span></td>
+        <td>${r.label}</td>
+        <td class="cm">${r.unit}</td>
+        <td>${admin&&r.thb>0?`<input class="edit-inp" type="number" id="rt-thb-${idx}" value="${r.thb}" min="0" step="10"/>`:
+            (r.thb>0?`<span class="cg">${fmtd(r.thb,0)}</span>`:'<span class="cm">ตามจริง+15%</span>')}</td>
+        <td>${admin&&r.usd>0?`<input class="edit-inp" type="number" id="rt-usd-${idx}" value="${r.usd}" min="0" step="1"/>`:
+            (r.usd>0?fmtd(r.usd,2):'<span class="cm">ตามจริง+15%</span>')}</td>
+        <td>${admin&&r.cost>0?`<input class="edit-inp" type="number" id="rt-cost-${idx}" value="${r.cost}" min="0" step="1"/>`:
+            (r.cost>0?fmtd(r.cost,2):'<span class="cm">—</span>')}</td>
+        <td class="cg">${gm}</td>
+        <td class="cm">${r.cond}</td>`;
+      tb.appendChild(tr);
+    });
+  });
+}
+
+function saveRates(){
+  RATES=ls('shg_rates',DEFAULT_RATES);
+  RATES.forEach((r,i)=>{
+    const et=document.getElementById('rt-thb-'+i), eu=document.getElementById('rt-usd-'+i), ec=document.getElementById('rt-cost-'+i);
+    if(et) r.thb=+et.value;
+    if(eu) r.usd=+eu.value;
+    if(ec) r.cost=+ec.value;
+  });
+  ls_set('shg_rates',RATES);
+  RATES=ls('shg_rates',DEFAULT_RATES);
+  renderRates(); upd();
+  toast('บันทึกอัตราราคาสำเร็จ');
+}
+function resetRates(){
+  if(!confirm('รีเซ็ต Rate Card กลับค่าเริ่มต้น?')) return;
+  localStorage.removeItem('shg_rates');
+  RATES=ls('shg_rates',DEFAULT_RATES);
+  renderRates(); upd(); toast('รีเซ็ต Rate Card แล้ว','info');
+}
+
+/* ═══════════════════════════════════════════
+   INVOICE
+═══════════════════════════════════════════ */
+function buildInv(){
+  RATES=ls('shg_rates',DEFAULT_RATES);
+  const invSvcs=RATES.filter(r=>r.thb>0||r.code==='VS-06');
+  const defQty={ST_M:15,'ST-03':0,'HD-01':15,'HD-02':15};
+  const tb=document.getElementById('inv-tbody'); tb.innerHTML='';
+  invSvcs.forEach((r,i)=>{
+    const dq=defQty[r.code]||0;
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td><span class="badge bg">${r.code}</span></td>
+      <td>${r.label}</td>
+      <td class="cm">${r.unit}</td>
+      <td><input class="qty-in" type="number" min="0" id="q${i}" value="${dq}" oninput="calcInv()"/></td>
+      <td id="up${i}" class="cm">—</td>
+      <td id="am${i}" style="font-weight:600">—</td>`;
+    tb.appendChild(tr);
+  });
+  window._invSvcs=invSvcs;
+  document.getElementById('inv-fx').textContent=fmtd(getFX(),2);
+}
+
+function calcInv(){
+  if(!window._invSvcs) return;
+  const usd=document.getElementById('inv-type').value==='usd';
+  const vat=+document.getElementById('inv-vat').value;
+  const sym=usd?'$':'฿';
+  const FX=getFX();
+  let sub=0;
+  window._invSvcs.forEach((r,i)=>{
+    const qty=+document.getElementById('q'+i).value||0;
+    const up=usd?r.usd:r.thb;
+    const amt=qty*up; sub+=amt;
+    document.getElementById('up'+i).textContent=up>0?sym+fmtd(up,2):'ตามจริง';
+    document.getElementById('am'+i).textContent=amt?sym+amt.toLocaleString('th-TH',{maximumFractionDigits:2}):'—';
+    document.getElementById('am'+i).style.color=amt?'var(--p700)':'var(--s400)';
+  });
+  const va=vat?sub*0.07:0, grand=sub+va;
+  const sp=sym+sub.toLocaleString('th-TH',{maximumFractionDigits:2});
+  document.getElementById('inv-sub').textContent    = sp;
+  document.getElementById('inv-vatamt').textContent = sym+va.toLocaleString('th-TH',{maximumFractionDigits:2});
+  document.getElementById('inv-grand').textContent  = sym+grand.toLocaleString('th-TH',{maximumFractionDigits:2});
+  const thbR=document.getElementById('inv-thb-row');
+  if(usd){thbR.style.display='';document.getElementById('inv-thb').textContent='฿'+(sub*FX).toLocaleString('th-TH',{maximumFractionDigits:0});}
+  else thbR.style.display='none';
+}
+
+/* ═══════════════════════════════════════════
+   USER MANAGEMENT
+═══════════════════════════════════════════ */
+function getUsers(){return JSON.parse(localStorage.getItem('shg_users')||'[]')}
+function setUsers(a){localStorage.setItem('shg_users',JSON.stringify(a))}
+function cm(id){document.getElementById(id).classList.remove('on')}
+document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',function(e){if(e.target===this)this.classList.remove('on')}));
+
+function renderUsers(){
+  const users=getUsers();
+  const tb=document.getElementById('user-tbody'); tb.innerHTML='';
+  users.forEach((u,i)=>{
+    const isRoot=u.username==='Admin';
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td class="cm">${i+1}</td>
+      <td style="font-weight:600">${u.username}</td>
+      <td><span class="role-chip ${u.role==='admin'?'rc-admin':'rc-user'}">${u.role==='admin'?'Admin':'User'}</span></td>
+      <td class="cm">${u.createdAt?new Date(u.createdAt).toLocaleDateString('th-TH'):'-'}</td>
+      <td>
+        <button class="btn btn-ghost btn-xs" onclick="openEdit(${i})">✏️</button>
+        ${!isRoot?`<button class="btn btn-danger btn-xs" style="margin-left:4px" onclick="openDel(${i},'${u.username}')">🗑️</button>`:''}
+      </td>`;
+    tb.appendChild(tr);
+  });
+}
+function openAdd(){ document.getElementById('new-u').value=''; document.getElementById('new-p').value=''; document.getElementById('new-r').value='user'; document.getElementById('m-add').classList.add('on'); }
+function saveAdd(){
+  const u=document.getElementById('new-u').value.trim(), p=document.getElementById('new-p').value, r=document.getElementById('new-r').value;
+  if(!u||!p){toast('กรุณากรอกชื่อผู้ใช้และรหัสผ่าน','err');return}
+  const users=getUsers();
+  if(users.find(x=>x.username===u)){toast('มีชื่อผู้ใช้นี้แล้ว','err');return}
+  users.push({username:u,password:p,role:r,createdAt:new Date().toISOString()});
+  setUsers(users); cm('m-add'); renderUsers(); toast('เพิ่มผู้ใช้ '+u+' สำเร็จ');
+}
+function openEdit(i){ const u=getUsers()[i]; document.getElementById('edit-i').value=i; document.getElementById('edit-u').value=u.username; document.getElementById('edit-p').value=''; document.getElementById('edit-r').value=u.role; document.getElementById('m-edit').classList.add('on'); }
+function saveEdit(){
+  const i=+document.getElementById('edit-i').value, nu=document.getElementById('edit-u').value.trim(), np=document.getElementById('edit-p').value, nr=document.getElementById('edit-r').value;
+  if(!nu){toast('กรุณากรอกชื่อผู้ใช้','err');return}
+  const users=getUsers(); users[i].username=nu; if(np)users[i].password=np; users[i].role=nr;
+  setUsers(users); cm('m-edit'); renderUsers(); toast('แก้ไขผู้ใช้ '+nu+' สำเร็จ');
+}
+function openDel(i,name){ document.getElementById('del-i').value=i; document.getElementById('del-nm').textContent=name; document.getElementById('m-del').classList.add('on'); }
+function confirmDel(){
+  const i=+document.getElementById('del-i').value, users=getUsers(), name=users[i].username;
+  users.splice(i,1); setUsers(users); cm('m-del'); renderUsers(); toast('ลบผู้ใช้ '+name+' แล้ว');
+}
+
+/* ═══════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════ */
+upd();
+renderCases(700, getFX());
+</script>
+</body>
+</html>
